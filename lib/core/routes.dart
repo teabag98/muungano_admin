@@ -1,5 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sacco_admin/core/platform/side_menu.dart';
+import 'package:sacco_admin/core/utilities/colors.dart';
+import 'package:sacco_admin/features/home/presentation/pages/BasePage.dart';
+import 'package:sacco_admin/features/membership/presentation/pages/add_member.dart';
+import 'package:sacco_admin/features/membership/presentation/pages/membership.dart';
 
 final GlobalKey<NavigatorState> _key =
     GlobalKey<NavigatorState>();
@@ -7,25 +12,30 @@ final GlobalKey<NavigatorState> _key =
 
 
 //list of routes
-final router = 
+final GoRouter router = 
+GoRouter(
+  initialLocation: "/membership",
+  
+        errorBuilder: (context, state) =>  ErrorWidget("Not Found"),
 
-ShellRoute( 
-  navigatorKey: _key,
-  builder: (
-  BuildContext context, GoRouterState state, Widget child) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text('App Shell')
-      ),  
-      body: Center(
-        child: child,
-      ),
-    );
-  },
-        routes:routes
-   
-        
-        );
+  routes: 
+  [
+    ShellRoute( 
+      navigatorKey: _key,
+      
+      builder: (
+      BuildContext context, GoRouterState state, Widget child) {
+        return BasePageAdmin(selectedRoute: state.path.toString(),child: child,);
+      },
+            routes:routes
+      
+            
+            )
+        ]
+
+
+)
+ ;
 
 
 
@@ -33,12 +43,33 @@ ShellRoute(
 
  
 final routes =      [
+   
   GoRoute(
-     path: '/',
-    builder: (context, state) => Container(),
+    path: '/membership',
+    builder: (context, state) =>  Membership(),
   ),
   GoRoute(
-    path: '/Home',
-    builder: (context, state) =>  Container(),
+    name: "add_member",
+    path: '/add_member',
+    builder: (context, state) =>  AddMember(),
+  ),
+   
+    GoRoute(
+    name: "loans",
+    path: '/loans',
+    builder: (context, state) =>              Scaffold(body: Center(child: Text("COMING SOON !!",style: TextStyle(color: AppColors.primary,fontSize: 30),),)),
+
+  ),
+    GoRoute(
+    name: "savings",
+    path: '/savings',
+    builder: (context, state) =>              Scaffold(body: Center(child: Text("COMING SOON !!",style: TextStyle(color: AppColors.primary,fontSize: 30),),)),
+
+  ),
+    GoRoute(
+    name: "transactions",
+    path: '/transactions',
+    builder: (context, state) =>              Scaffold(body: Center(child: Text("COMING SOON !!",style: TextStyle(color: AppColors.primary,fontSize: 30),),)),
+
   ),
 ];

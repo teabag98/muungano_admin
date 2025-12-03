@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:sacco_admin/core/routes.dart';
 import 'package:sacco_admin/core/utilities/colors.dart';
@@ -18,16 +17,14 @@ class MyApp extends StatefulWidget {
 
 class _MyAppState extends State<MyApp> {
 
-     final GoRouter _router = GoRouter(
-      routes: routes,
-      errorBuilder: (context, state) =>  ErrorWidget("Not Found"),
-    );
-
+ 
   @override
   Widget build(BuildContext context) {
     return Sizer(
       builder: (context, orientation, deviceType) => MaterialApp.router(
-        routerConfig: _router,
+        routerConfig: router,
+       //routeInformationProvider: router.routeInformationProvider,
+
         color: AppColors.primary,
         debugShowCheckedModeBanner: false,
         title: 'sacco admin',
@@ -37,9 +34,7 @@ class _MyAppState extends State<MyApp> {
           brightness: Brightness.light,
           primaryColor: AppColors.primary,
           textTheme: GoogleFonts.poppinsTextTheme(),
-          fontFamily: GoogleFonts.poppins().fontFamily,
-         
-         
+          fontFamily: GoogleFonts.poppins().fontFamily, 
         ),
        
       ),
